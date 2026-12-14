@@ -27,12 +27,6 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
  */
 function sqltasks_civicrm_config(&$config) {
   _sqltasks_civix_civicrm_config($config);
-
-  Civi::dispatcher()->addListener(
-    'hook_civicrm_pre',
-    'CRM_Sqltasks_Utils::setCivirulesCustomFields',
-    1
-  );
 }
 
 /**

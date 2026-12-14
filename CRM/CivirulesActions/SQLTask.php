@@ -35,7 +35,6 @@ if (class_exists('CRM_Civirules_Action')) {
       $data = [
         'trigger' => get_class($triggerData->getTrigger()),
         'contact_id' => $triggerData->getContactId(),
-        'entity_custom_data' => $triggerData->getEntityCustomData(),
       ];
 
       if ($triggerData instanceof CRM_Civirules_TriggerData_Post
@@ -47,6 +46,12 @@ if (class_exists('CRM_Civirules_Action')) {
 
       if ($triggerData instanceof CRM_Civirules_TriggerData_Interface_OriginalData) {
         $data['original_data'] = $triggerData->getOriginalData();
+
+        $data['entity_custom_data'] = array_filter(
+          $data['original_data'],
+          fn ($key) => strpos($key, 'custom_') === 0,
+          ARRAY_FILTER_USE_KEY
+        );
       }
 
       $json = json_encode($data);
